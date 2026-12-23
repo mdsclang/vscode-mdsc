@@ -1,0 +1,78 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "mdsclang",
+  "scopeName": "source.mds",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#prose" },
+    { "include": "#keywords" },
+    { "include": "#strings" },
+    { "include": "#badges" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.mds",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "prose": {
+      "patterns": [
+        {
+          "name": "markup.quote.prose.mds",
+          "match": "^\\s*(\\|)(.*)$",
+          "captures": {
+            "1": { "name": "punctuation.definition.prose.mds" },
+            "2": { "name": "string.unquoted.prose.mds" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.block.mds",
+          "match": "\\b(doc|section|details|table|row|code|badges|include|toc)\\b"
+        },
+        {
+          "name": "constant.language.mds",
+          "match": "\\b(auto|true|false)\\b"
+        }
+      ]
+    },
+    "badges": {
+      "patterns": [
+        {
+          "name": "support.function.badge.mds",
+          "match": "\\b(pypi|license|github_release|npm|ci|custom)(?=\\()"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.mds",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mds",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.mds",
+          "match": "="
+        }
+      ]
+    }
+  }
+}

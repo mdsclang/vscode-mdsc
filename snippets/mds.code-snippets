@@ -1,0 +1,66 @@
+{
+  "Document Block": {
+    "prefix": "doc",
+    "body": [
+      "doc \"${1:Project Name}\" {",
+      "  badges [license(\"${2:MIT}\")]",
+      "  toc = auto",
+      "",
+      "  section \"Overview\" {",
+      "    | ${3:Short description.}",
+      "  }",
+      "}"
+    ],
+    "description": "Scaffold a new .mds document"
+  },
+  "Section Block": {
+    "prefix": "section",
+    "body": [
+      "section \"${1:Heading}\" {",
+      "  | ${2:Write prose here.}",
+      "}"
+    ],
+    "description": "Add a section block"
+  },
+  "Table Block": {
+    "prefix": "table",
+    "body": [
+      "table [\"${1:Column 1}\", \"${2:Column 2}\"] {",
+      "  row \"${3:val1}\", \"${4:val2}\"",
+      "}"
+    ],
+    "description": "Add an aligned Markdown table block"
+  },
+  "Code Block": {
+    "prefix": "code",
+    "body": [
+      "code ${1:bash} {",
+      "  ${2:# command}",
+      "}"
+    ],
+    "description": "Add a fenced code block"
+  },
+  "Details Block": {
+    "prefix": "details",
+    "body": [
+      "details \"${1:Summary}\" {",
+      "  | ${2:Hidden content.}",
+      "}"
+    ],
+    "description": "Add a collapsible <details> block"
+  },
+  "Badges Row": {
+    "prefix": "badges",
+    "body": [
+      "badges [license(\"${1:MIT}\"), github_release(\"${2:org/repo}\")]"
+    ],
+    "description": "Add a shields.io badge row"
+  },
+  "Include File": {
+    "prefix": "include",
+    "body": [
+      "include \"${1:./shared/footer.mds}\""
+    ],
+    "description": "Include another .mds file"
+  }
+}

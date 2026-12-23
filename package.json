@@ -1,0 +1,48 @@
+{
+  "name": "vscode-mdsc",
+  "displayName": "mdsclang (.mds)",
+  "description": "Syntax highlighting, language configuration, and snippets for .mds (mdsclang) files.",
+  "version": "0.1.0",
+  "publisher": "mdsclang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mdsclang/vscode-mdsc"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mds",
+        "aliases": [
+          "mdsclang",
+          "MDS",
+          "mds"
+        ],
+        "extensions": [
+          ".mds"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mds",
+        "scopeName": "source.mds",
+        "path": "./syntaxes/mds.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mds",
+        "path": "./snippets/mds.code-snippets"
+      }
+    ]
+  }
+}
